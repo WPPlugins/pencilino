@@ -80,28 +80,34 @@ The reveal rule lives in the plugin. Do not add reveal CSS to the theme. A theme
 
 ## Required safe theme integration
 
-The website must keep rendering its initial content if Pencilino is temporarily unavailable or deactivated. Never let a missing plugin function cause a fatal error on the public site.
+The website must keep rendering its content if Pencilino is temporarily unavailable or deactivated, including the texts clients edited. Never let a missing plugin function cause a fatal error on the public site.
 
 - Put theme-prefixed wrapper functions in `functions.php` for text, rich text, buttons, images, and managed regions.
 - Inside each wrapper, call the matching Pencilino helper only when `function_exists()` confirms that it is available.
-- Otherwise render the supplied default value with the correct escaping and the same theme-controlled classes and surrounding layout.
+- Otherwise render the client's saved value, read straight from the `pencil_values` option by field ID, and fall back to the supplied default only when there is no saved value. Use the correct escaping and the same theme-controlled classes and surrounding layout. Saved text and rich text values are strings, button values are arrays with `text` and `url`, and image values are attachment IDs.
 - Do not redeclare functions whose names begin with `pencil_`; those belong to the plugin.
-- After building, temporarily deactivate Pencilino and verify that every public page still loads without PHP errors. Then reactivate Pencilino and verify editing.
+- After building, temporarily deactivate Pencilino and verify that every public page still loads without PHP errors and still shows the edited texts. Then reactivate Pencilino and verify editing.
 
 Minimal text-wrapper pattern:
 
 ```php
+function project_saved_value( $id, $default ) {
+    $values = get_option( 'pencil_values', array() );
+
+    return is_array( $values ) && array_key_exists( $id, $values ) ? $values[ $id ] : $default;
+}
+
 function project_text( $id, $args = array() ) {
     if ( function_exists( 'pencilino_text' ) ) {
         pencilino_text( $id, $args );
         return;
     }
 
-    echo esc_html( isset( $args['default'] ) ? $args['default'] : '' );
+    echo esc_html( project_saved_value( $id, isset( $args['default'] ) ? $args['default'] : '' ) );
 }
 ```
 
-Use a prefix derived from the real theme slug instead of `project_`, and apply the same pattern to the other Pencilino field types. The fallback exists for resilience; Pencilino remains a required plugin for frontend editing.
+Use a prefix derived from the real theme slug instead of `project_`, and apply the same pattern to the other Pencilino field types. The fallback keeps the site showing the client's edits while Pencilino is off; only editing stops. Pencilino remains a required plugin for frontend editing.
 
 ## Content continuity
 

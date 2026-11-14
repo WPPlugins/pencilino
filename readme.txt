@@ -4,7 +4,7 @@ Tags: frontend editing, ai, custom theme, content editing, client editing
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,25 @@ Yes. Each field has a stable ID, and a saved value always wins over the theme's 
 Install Pencilino from WordPress.org and activate it. Pencilino asks you to deactivate the old version: click the button, then delete "Pencilino by Rino". Your content, change log and comments stay. Users with the old Clients role become Editors with Focus mode.
 
 == Changelog ==
+
+= 2.2.5 =
+* New: the pencilino_saved action fires after every saved field (field ID and value), so a site can clear its page cache.
+* Changed: the plugin link points to the WordPress.org page instead of GitHub.
+* Changed: the agent instructions now tell themes to read saved Pencilino texts straight from the database when Pencilino is off, so client edits stay visible and only editing stops.
+
+= 2.2.4 =
+* New: the list-templates ability tells agents when the page list of a template is cut off (pages_truncated and a short note).
+
+= 2.2.3 =
+* Changed: the list-templates ability lists 20 pages per template by default instead of 10.
+
+= 2.2.2 =
+* New: the list-changes ability for AI agents can page back through the whole activity log and filter by field, user, page and date.
+* New: the list-comments ability can return open, resolved or all comments.
+
+= 2.2.1 =
+* New: a wpml-config.xml, so translation plugins that read it (tested with Polylang) list the Pencilino texts for translation.
+* Changed: on a translated page (not the default language) Pencilino stays off, so saving can no longer overwrite the original text. Translate in the translation plugin. The filter pencilino_is_default_language changes this.
 
 = 2.2.0 =
 * First release on WordPress.org. Pencilino by Rino is now called Pencilino, and updates come from WordPress.org.
