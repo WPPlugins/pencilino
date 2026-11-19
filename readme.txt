@@ -4,7 +4,7 @@ Tags: frontend editing, ai, custom theme, content editing, client editing
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ It is made for custom WordPress themes built by an AI coding agent such as Codex
 * **Templates:** see every template of the theme and where it is used
 * **Change log:** who changed what, where and when, with before and after
 * **Access:** choose which user roles may edit on the website
-* A simple SEO title and description box when no SEO plugin is active
+* Works with your SEO plugin: Rank Math and Yoast SEO get the text of your real pages for their content checks, also when you install them later
 
 **Good to know**
 
@@ -81,6 +81,27 @@ Yes. Each field has a stable ID, and a saved value always wins over the theme's 
 Install Pencilino from WordPress.org and activate it. Pencilino asks you to deactivate the old version: click the button, then delete "Pencilino by Rino". Your content, change log and comments stay. Users with the old Clients role become Editors with Focus mode.
 
 == Changelog ==
+
+= 2.3.0 =
+* New: bulk actions for comments. Tick comments or use Select all (it covers every page) to resolve many at once, or to reopen or delete resolved comments in one go. Resolve, Reopen and Delete on a single comment work instantly, without a page reload.
+* New: administrators can delete resolved comments for good, one at a time or in bulk. Bulk delete asks first, and a comment must be resolved before it can be deleted.
+* New: the Open and Resolved filters show how many comments they hold, and an Undo link follows a bulk resolve or reopen.
+* New: drag the Edit and Dev bubble anywhere on the page when it is in the way, for example on a phone. It remembers where you left it in that browser.
+* New: Rank Math and Yoast SEO get the text of the rendered page in the editor, so their content checks work on Pencilino pages, also when you install them later.
+* New: when a theme has no editor styles, the block editor gets a clean system-font style instead of the browser's default serif font. The filter pencilino_editor_fallback_styles turns it off.
+* New: the AI instructions ask in one question which plugins to use for custom post types, forms, a shop, bookings, memberships or courses, SEO and custom code, and the agent installs the chosen plugins.
+* New: the AI instructions turn designs that repeat, like a team card, into components: one template part and one component class built from variables.
+* New: the AI instructions prepare every site for translation plugins. All visible text stays real text in the HTML, and every theme ships its own wpml-config.xml.
+* Changed: Pencilino no longer has its own SEO box. Your SEO plugin does the SEO.
+* Changed: the AI instructions put site functionality, such as post types and custom form handling, in a snippet plugin instead of the theme, so a redesign never takes it away and you can switch each piece off.
+* Changed: custom-built forms get a honeypot, a time check, a rate limit and server-side checks against spam from the start, and keep working with page caching.
+* Changed: shops, bookings, memberships and courses are always built with a plugin, never in theme code.
+* Changed: themes style the block editor with their own fonts.
+* Changed: the clean-up prompt also checks that the theme keeps showing edited texts when Pencilino is off.
+* Changed: a cleaner default theme screenshot with the current Pencilino icon.
+* Fixed: the Access tile in the Features overview opens Access.
+* Fixed: comment pins no longer show on top of the Dev mode panel.
+* Fixed: Plugin Check notices.
 
 = 2.2.5 =
 * New: the pencilino_saved action fires after every saved field (field ID and value), so a site can clear its page cache.
